@@ -1,122 +1,1177 @@
 [
   {
     "file": "CSVLog_20261220_063829.csv",
-    "rows": 57461,
-    "duration_hrs": 3.16,
-    "max_speed": 83.9,
-    "avg_speed": 67.6,
-    "max_rpm": 3364,
-    "avg_rpm": 2725,
-    "max_coolant_F": 226.4,
-    "avg_coolant_F": 212.9,
-    "mil_miles_end": 0.0,
-    "fuel_start_%": 92.9,
-    "fuel_end_%": 15.7,
-    "max_catalyst_F": 1679.0,
-    "max_throttle_%": 78.0,
-    "o2_b1s1_mean": 0.504,
-    "o2_b1s2_mean": 0.642,
-    "o2_b2s1_mean": 0.558,
-    "o2_b2s2_mean": 0.649,
-    "start_lat": 31.4645,
-    "start_lon": -100.4524,
-    "end_lat": 32.7381,
-    "end_lon": -97.7975
+    "start_time": "12/20/2026 06:38:29.7927 AM",
+    "samples": 57460,
+    "duration_minutes": 189.38,
+    "earliest_valid_sample": {
+      "rpm": 2670.0,
+      "speed_mph": 67.729,
+      "coolant_f": 212.0,
+      "oil_pressure_psi": null,
+      "oil_temp_f": null,
+      "module_voltage_v": 14.731,
+      "fuel_level_pct": 92.941,
+      "load_pct": 53.333,
+      "throttle_pct": 21.961,
+      "map_psi": 9.718,
+      "ambient_f": 46.4,
+      "intake_air_f": 60.8,
+      "catalyst_f": 1497.2,
+      "mil_distance_miles": null
+    },
+    "first_60_seconds_median": {
+      "rpm": 2671.5,
+      "speed_mph": 67.729,
+      "coolant_f": 212.0,
+      "oil_pressure_psi": null,
+      "oil_temp_f": null,
+      "module_voltage_v": 14.715,
+      "fuel_level_pct": 92.941,
+      "load_pct": 57.255,
+      "throttle_pct": 23.137,
+      "map_psi": 10.298,
+      "ambient_f": 46.4,
+      "intake_air_f": 60.8,
+      "catalyst_f": 1511.6,
+      "mil_distance_miles": 0.0
+    },
+    "idle_median": {
+      "rpm": 656.0,
+      "speed_mph": 0.0,
+      "coolant_f": 213.8,
+      "oil_pressure_psi": null,
+      "oil_temp_f": null,
+      "module_voltage_v": 14.623,
+      "fuel_level_pct": 16.863,
+      "load_pct": 24.314,
+      "throttle_pct": 11.373,
+      "map_psi": 4.351,
+      "ambient_f": 59.0,
+      "intake_air_f": 93.2,
+      "catalyst_f": 1176.8,
+      "mil_distance_miles": 0.0
+    },
+    "idle_samples": 3602,
+    "driving_median": {
+      "rpm": 3025.0,
+      "speed_mph": 77.05,
+      "coolant_f": 213.8,
+      "oil_pressure_psi": null,
+      "oil_temp_f": null,
+      "module_voltage_v": 14.746,
+      "fuel_level_pct": 57.647,
+      "load_pct": 71.373,
+      "throttle_pct": 27.451,
+      "map_psi": 11.603,
+      "ambient_f": 46.4,
+      "intake_air_f": 60.8,
+      "catalyst_f": 1585.4,
+      "mil_distance_miles": 0.0
+    },
+    "driving_samples": 51888,
+    "threshold_durations": {
+      "coolant_over_220_seconds": 128.3,
+      "coolant_at_or_over_225_seconds": 14.5,
+      "module_voltage_under_13_5_seconds": 0.0
+    },
+    "max_coolant_context": {
+      "coolant_f": 226.4,
+      "speed_mph": 31.7,
+      "rpm": 1969.0,
+      "elapsed_minutes": 187.1
+    },
+    "availability": {
+      "rpm": {
+        "samples": 57460,
+        "nonzero_samples": 57460,
+        "zero_pct": 0.0,
+        "available": true,
+        "first": 2670.0,
+        "min_nonzero": 569.0,
+        "median_nonzero": 3013.0,
+        "max": 3364.0
+      },
+      "speed_mph": {
+        "samples": 57460,
+        "nonzero_samples": 54013,
+        "zero_pct": 6.0,
+        "available": true,
+        "first": 67.729,
+        "min_nonzero": 1.243,
+        "median_nonzero": 77.05,
+        "max": 83.885
+      },
+      "coolant_f": {
+        "samples": 57460,
+        "nonzero_samples": 57460,
+        "zero_pct": 0.0,
+        "available": true,
+        "first": 212.0,
+        "min_nonzero": 203.0,
+        "median_nonzero": 213.8,
+        "max": 226.4
+      },
+      "oil_pressure_psi": {
+        "samples": 57460,
+        "nonzero_samples": 0,
+        "zero_pct": 100.0,
+        "available": false,
+        "first": null,
+        "min_nonzero": null,
+        "median_nonzero": null,
+        "max": 0.0
+      },
+      "oil_temp_f": {
+        "samples": 57460,
+        "nonzero_samples": 0,
+        "zero_pct": 100.0,
+        "available": false,
+        "first": null,
+        "min_nonzero": null,
+        "median_nonzero": null,
+        "max": 0.0
+      },
+      "module_voltage_v": {
+        "samples": 57460,
+        "nonzero_samples": 57459,
+        "zero_pct": 0.0,
+        "available": true,
+        "first": 14.731,
+        "min_nonzero": 14.391,
+        "median_nonzero": 14.731,
+        "max": 14.901
+      },
+      "fuel_level_pct": {
+        "samples": 57460,
+        "nonzero_samples": 57460,
+        "zero_pct": 0.0,
+        "available": true,
+        "first": 92.941,
+        "min_nonzero": 15.686,
+        "median_nonzero": 52.941,
+        "max": 92.941
+      },
+      "load_pct": {
+        "samples": 57460,
+        "nonzero_samples": 57460,
+        "zero_pct": 0.0,
+        "available": true,
+        "first": 53.333,
+        "min_nonzero": 7.451,
+        "median_nonzero": 69.412,
+        "max": 100.0
+      },
+      "throttle_pct": {
+        "samples": 57460,
+        "nonzero_samples": 57460,
+        "zero_pct": 0.0,
+        "available": true,
+        "first": 21.961,
+        "min_nonzero": 10.588,
+        "median_nonzero": 26.667,
+        "max": 78.039
+      },
+      "map_psi": {
+        "samples": 57460,
+        "nonzero_samples": 57460,
+        "zero_pct": 0.0,
+        "available": true,
+        "first": 9.718,
+        "min_nonzero": 1.885,
+        "median_nonzero": 11.313,
+        "max": 13.779
+      },
+      "ambient_f": {
+        "samples": 57460,
+        "nonzero_samples": 57459,
+        "zero_pct": 0.0,
+        "available": true,
+        "first": 46.4,
+        "min_nonzero": 24.8,
+        "median_nonzero": 48.2,
+        "max": 66.2
+      },
+      "intake_air_f": {
+        "samples": 57460,
+        "nonzero_samples": 57460,
+        "zero_pct": 0.0,
+        "available": true,
+        "first": 60.8,
+        "min_nonzero": 39.2,
+        "median_nonzero": 60.8,
+        "max": 116.6
+      },
+      "catalyst_f": {
+        "samples": 57460,
+        "nonzero_samples": 57460,
+        "zero_pct": 0.0,
+        "available": true,
+        "first": 1497.2,
+        "min_nonzero": 971.6,
+        "median_nonzero": 1580.0,
+        "max": 1679.0
+      },
+      "mil_distance_miles": {
+        "samples": 57460,
+        "nonzero_samples": 0,
+        "zero_pct": 100.0,
+        "available": false,
+        "first": null,
+        "min_nonzero": null,
+        "median_nonzero": null,
+        "max": 0.0
+      }
+    },
+    "route": {
+      "start": [
+        31.46451,
+        -100.45236
+      ],
+      "end": [
+        32.73808,
+        -97.79752
+      ]
+    }
   },
   {
     "file": "CSVLog_20261220_104355.csv",
-    "rows": 31445,
-    "duration_hrs": 1.82,
-    "max_speed": 84.5,
-    "avg_speed": 70.5,
-    "max_rpm": 3344,
-    "avg_rpm": 2771,
-    "max_coolant_F": 215.6,
-    "avg_coolant_F": 211.9,
-    "mil_miles_end": 128.0,
-    "fuel_start_%": 92.9,
-    "fuel_end_%": 46.7,
-    "max_catalyst_F": 1684.4,
-    "max_throttle_%": 77.6,
-    "o2_b1s1_mean": 0.509,
-    "o2_b1s2_mean": 0.617,
-    "o2_b2s1_mean": 0.552,
-    "o2_b2s2_mean": 0.623,
-    "start_lat": 32.7235,
-    "start_lon": -97.5777,
-    "end_lat": 33.1163,
-    "end_lon": -95.6345
+    "start_time": "12/20/2026 10:43:55.8670 AM",
+    "samples": 31444,
+    "duration_minutes": 108.9,
+    "earliest_valid_sample": {
+      "rpm": 2929.0,
+      "speed_mph": 74.565,
+      "coolant_f": 210.2,
+      "oil_pressure_psi": null,
+      "oil_temp_f": null,
+      "module_voltage_v": 14.499,
+      "fuel_level_pct": 92.941,
+      "load_pct": 63.529,
+      "throttle_pct": 25.49,
+      "map_psi": 11.168,
+      "ambient_f": 60.8,
+      "intake_air_f": 77.0,
+      "catalyst_f": 1569.2,
+      "mil_distance_miles": 0.621
+    },
+    "first_60_seconds_median": {
+      "rpm": 2922.0,
+      "speed_mph": 74.565,
+      "coolant_f": 212.0,
+      "oil_pressure_psi": null,
+      "oil_temp_f": null,
+      "module_voltage_v": 14.638,
+      "fuel_level_pct": 92.941,
+      "load_pct": 58.039,
+      "throttle_pct": 23.922,
+      "map_psi": 10.443,
+      "ambient_f": 60.8,
+      "intake_air_f": 77.0,
+      "catalyst_f": 1567.4,
+      "mil_distance_miles": 1.243
+    },
+    "idle_median": {
+      "rpm": 691.0,
+      "speed_mph": 0.0,
+      "coolant_f": 213.8,
+      "oil_pressure_psi": null,
+      "oil_temp_f": null,
+      "module_voltage_v": 14.376,
+      "fuel_level_pct": 46.667,
+      "load_pct": 26.667,
+      "throttle_pct": 11.373,
+      "map_psi": 4.496,
+      "ambient_f": 66.2,
+      "intake_air_f": 95.0,
+      "catalyst_f": 1158.8,
+      "mil_distance_miles": 128.002
+    },
+    "idle_samples": 57,
+    "driving_median": {
+      "rpm": 2864.0,
+      "speed_mph": 72.7,
+      "coolant_f": 212.0,
+      "oil_pressure_psi": null,
+      "oil_temp_f": null,
+      "module_voltage_v": 14.592,
+      "fuel_level_pct": 70.98,
+      "load_pct": 63.529,
+      "throttle_pct": 25.098,
+      "map_psi": 11.313,
+      "ambient_f": 62.6,
+      "intake_air_f": 78.8,
+      "catalyst_f": 1547.6,
+      "mil_distance_miles": 62.758
+    },
+    "driving_samples": 30670,
+    "threshold_durations": {
+      "coolant_over_220_seconds": 0.0,
+      "coolant_at_or_over_225_seconds": 0.0,
+      "module_voltage_under_13_5_seconds": 0.0
+    },
+    "max_coolant_context": {
+      "coolant_f": 215.6,
+      "speed_mph": 58.4,
+      "rpm": 2295.0,
+      "elapsed_minutes": 29.1
+    },
+    "availability": {
+      "rpm": {
+        "samples": 31444,
+        "nonzero_samples": 31444,
+        "zero_pct": 0.0,
+        "available": true,
+        "first": 2929.0,
+        "min_nonzero": 589.0,
+        "median_nonzero": 2856.0,
+        "max": 3344.0
+      },
+      "speed_mph": {
+        "samples": 31444,
+        "nonzero_samples": 31394,
+        "zero_pct": 0.16,
+        "available": true,
+        "first": 74.565,
+        "min_nonzero": 1.243,
+        "median_nonzero": 72.7,
+        "max": 84.506
+      },
+      "coolant_f": {
+        "samples": 31444,
+        "nonzero_samples": 31444,
+        "zero_pct": 0.0,
+        "available": true,
+        "first": 210.2,
+        "min_nonzero": 206.6,
+        "median_nonzero": 212.0,
+        "max": 215.6
+      },
+      "oil_pressure_psi": {
+        "samples": 31444,
+        "nonzero_samples": 0,
+        "zero_pct": 100.0,
+        "available": false,
+        "first": null,
+        "min_nonzero": null,
+        "median_nonzero": null,
+        "max": 0.0
+      },
+      "oil_temp_f": {
+        "samples": 31444,
+        "nonzero_samples": 0,
+        "zero_pct": 100.0,
+        "available": false,
+        "first": null,
+        "min_nonzero": null,
+        "median_nonzero": null,
+        "max": 0.0
+      },
+      "module_voltage_v": {
+        "samples": 31444,
+        "nonzero_samples": 31443,
+        "zero_pct": 0.0,
+        "available": true,
+        "first": 14.499,
+        "min_nonzero": 14.206,
+        "median_nonzero": 14.592,
+        "max": 14.746
+      },
+      "fuel_level_pct": {
+        "samples": 31444,
+        "nonzero_samples": 31444,
+        "zero_pct": 0.0,
+        "available": true,
+        "first": 92.941,
+        "min_nonzero": 46.667,
+        "median_nonzero": 70.98,
+        "max": 92.941
+      },
+      "load_pct": {
+        "samples": 31444,
+        "nonzero_samples": 31444,
+        "zero_pct": 0.0,
+        "available": true,
+        "first": 63.529,
+        "min_nonzero": 7.451,
+        "median_nonzero": 63.137,
+        "max": 100.0
+      },
+      "throttle_pct": {
+        "samples": 31444,
+        "nonzero_samples": 31444,
+        "zero_pct": 0.0,
+        "available": true,
+        "first": 25.49,
+        "min_nonzero": 10.588,
+        "median_nonzero": 25.098,
+        "max": 77.647
+      },
+      "map_psi": {
+        "samples": 31444,
+        "nonzero_samples": 31444,
+        "zero_pct": 0.0,
+        "available": true,
+        "first": 11.168,
+        "min_nonzero": 2.031,
+        "median_nonzero": 11.313,
+        "max": 14.214
+      },
+      "ambient_f": {
+        "samples": 31444,
+        "nonzero_samples": 31443,
+        "zero_pct": 0.0,
+        "available": true,
+        "first": 60.8,
+        "min_nonzero": 53.6,
+        "median_nonzero": 62.6,
+        "max": 68.0
+      },
+      "intake_air_f": {
+        "samples": 31444,
+        "nonzero_samples": 31444,
+        "zero_pct": 0.0,
+        "available": true,
+        "first": 77.0,
+        "min_nonzero": 69.8,
+        "median_nonzero": 78.8,
+        "max": 95.0
+      },
+      "catalyst_f": {
+        "samples": 31444,
+        "nonzero_samples": 31444,
+        "zero_pct": 0.0,
+        "available": true,
+        "first": 1569.2,
+        "min_nonzero": 1149.8,
+        "median_nonzero": 1545.8,
+        "max": 1684.4
+      },
+      "mil_distance_miles": {
+        "samples": 31444,
+        "nonzero_samples": 31444,
+        "zero_pct": 0.0,
+        "available": true,
+        "first": 0.621,
+        "min_nonzero": 0.621,
+        "median_nonzero": 62.758,
+        "max": 128.002
+      }
+    },
+    "route": {
+      "start": [
+        32.72346,
+        -97.57773
+      ],
+      "end": [
+        33.1163,
+        -95.63448
+      ]
+    }
   },
   {
     "file": "CSVLog_20261220_140647.csv",
-    "rows": 22660,
-    "duration_hrs": 1.34,
-    "max_speed": 80.8,
-    "avg_speed": 71.7,
-    "max_rpm": 3280,
-    "avg_rpm": 2847,
-    "max_coolant_F": 217.4,
-    "avg_coolant_F": 211.6,
-    "mil_miles_end": 223.7,
-    "fuel_start_%": 93.7,
-    "fuel_end_%": 60.8,
-    "max_catalyst_F": 1659.2,
-    "max_throttle_%": 54.5,
-    "o2_b1s1_mean": 0.536,
-    "o2_b1s2_mean": 0.64,
-    "o2_b2s1_mean": 0.577,
-    "o2_b2s2_mean": 0.646,
-    "start_lat": 33.1166,
-    "start_lon": -95.6346,
-    "end_lat": 33.464,
-    "end_lon": -94.2042
+    "start_time": "12/20/2026 02:06:47.6826 PM",
+    "samples": 22659,
+    "duration_minutes": 80.19,
+    "earliest_valid_sample": {
+      "rpm": 970.0,
+      "speed_mph": 2.485,
+      "coolant_f": 179.6,
+      "oil_pressure_psi": null,
+      "oil_temp_f": null,
+      "module_voltage_v": 14.159,
+      "fuel_level_pct": 93.725,
+      "load_pct": 30.588,
+      "throttle_pct": 13.333,
+      "map_psi": 5.076,
+      "ambient_f": 71.6,
+      "intake_air_f": 87.8,
+      "catalyst_f": 1007.6,
+      "mil_distance_miles": 128.002
+    },
+    "first_60_seconds_median": {
+      "rpm": 1171.0,
+      "speed_mph": 16.156,
+      "coolant_f": 192.2,
+      "oil_pressure_psi": null,
+      "oil_temp_f": null,
+      "module_voltage_v": 14.298,
+      "fuel_level_pct": 93.725,
+      "load_pct": 31.961,
+      "throttle_pct": 12.549,
+      "map_psi": 5.366,
+      "ambient_f": 71.6,
+      "intake_air_f": 84.2,
+      "catalyst_f": 1190.3,
+      "mil_distance_miles": 128.002
+    },
+    "idle_median": {
+      "rpm": 679.0,
+      "speed_mph": 0.0,
+      "coolant_f": 213.8,
+      "oil_pressure_psi": null,
+      "oil_temp_f": null,
+      "module_voltage_v": 14.206,
+      "fuel_level_pct": 91.765,
+      "load_pct": 25.49,
+      "throttle_pct": 11.373,
+      "map_psi": 4.641,
+      "ambient_f": 69.8,
+      "intake_air_f": 96.8,
+      "catalyst_f": 1423.4,
+      "mil_distance_miles": 149.129
+    },
+    "idle_samples": 511,
+    "driving_median": {
+      "rpm": 3047.0,
+      "speed_mph": 77.671,
+      "coolant_f": 212.0,
+      "oil_pressure_psi": null,
+      "oil_temp_f": null,
+      "module_voltage_v": 14.484,
+      "fuel_level_pct": 80.784,
+      "load_pct": 71.373,
+      "throttle_pct": 27.451,
+      "map_psi": 12.038,
+      "ambient_f": 68.0,
+      "intake_air_f": 84.2,
+      "catalyst_f": 1592.6,
+      "mil_distance_miles": 175.227
+    },
+    "driving_samples": 21450,
+    "threshold_durations": {
+      "coolant_over_220_seconds": 0.0,
+      "coolant_at_or_over_225_seconds": 0.0,
+      "module_voltage_under_13_5_seconds": 0.0
+    },
+    "max_coolant_context": {
+      "coolant_f": 217.4,
+      "speed_mph": 3.7,
+      "rpm": 1719.0,
+      "elapsed_minutes": 19.0
+    },
+    "availability": {
+      "rpm": {
+        "samples": 22659,
+        "nonzero_samples": 22659,
+        "zero_pct": 0.0,
+        "available": true,
+        "first": 970.0,
+        "min_nonzero": 471.0,
+        "median_nonzero": 3041.0,
+        "max": 3280.0
+      },
+      "speed_mph": {
+        "samples": 22659,
+        "nonzero_samples": 22172,
+        "zero_pct": 2.15,
+        "available": true,
+        "first": 2.485,
+        "min_nonzero": 1.243,
+        "median_nonzero": 77.671,
+        "max": 80.778
+      },
+      "coolant_f": {
+        "samples": 22659,
+        "nonzero_samples": 22659,
+        "zero_pct": 0.0,
+        "available": true,
+        "first": 179.6,
+        "min_nonzero": 179.6,
+        "median_nonzero": 212.0,
+        "max": 217.4
+      },
+      "oil_pressure_psi": {
+        "samples": 22659,
+        "nonzero_samples": 0,
+        "zero_pct": 100.0,
+        "available": false,
+        "first": null,
+        "min_nonzero": null,
+        "median_nonzero": null,
+        "max": 0.0
+      },
+      "oil_temp_f": {
+        "samples": 22659,
+        "nonzero_samples": 0,
+        "zero_pct": 100.0,
+        "available": false,
+        "first": null,
+        "min_nonzero": null,
+        "median_nonzero": null,
+        "max": 0.0
+      },
+      "module_voltage_v": {
+        "samples": 22659,
+        "nonzero_samples": 22658,
+        "zero_pct": 0.0,
+        "available": true,
+        "first": 14.159,
+        "min_nonzero": 13.974,
+        "median_nonzero": 14.484,
+        "max": 14.638
+      },
+      "fuel_level_pct": {
+        "samples": 22659,
+        "nonzero_samples": 22659,
+        "zero_pct": 0.0,
+        "available": true,
+        "first": 93.725,
+        "min_nonzero": 60.784,
+        "median_nonzero": 81.961,
+        "max": 93.725
+      },
+      "load_pct": {
+        "samples": 22659,
+        "nonzero_samples": 22659,
+        "zero_pct": 0.0,
+        "available": true,
+        "first": 30.588,
+        "min_nonzero": 7.843,
+        "median_nonzero": 70.588,
+        "max": 100.0
+      },
+      "throttle_pct": {
+        "samples": 22659,
+        "nonzero_samples": 22659,
+        "zero_pct": 0.0,
+        "available": true,
+        "first": 13.333,
+        "min_nonzero": 10.588,
+        "median_nonzero": 27.059,
+        "max": 54.51
+      },
+      "map_psi": {
+        "samples": 22659,
+        "nonzero_samples": 22659,
+        "zero_pct": 0.0,
+        "available": true,
+        "first": 5.076,
+        "min_nonzero": 2.176,
+        "median_nonzero": 12.038,
+        "max": 14.214
+      },
+      "ambient_f": {
+        "samples": 22659,
+        "nonzero_samples": 22658,
+        "zero_pct": 0.0,
+        "available": true,
+        "first": 71.6,
+        "min_nonzero": 64.4,
+        "median_nonzero": 68.0,
+        "max": 75.2
+      },
+      "intake_air_f": {
+        "samples": 22659,
+        "nonzero_samples": 22659,
+        "zero_pct": 0.0,
+        "available": true,
+        "first": 87.8,
+        "min_nonzero": 78.8,
+        "median_nonzero": 84.2,
+        "max": 105.8
+      },
+      "catalyst_f": {
+        "samples": 22659,
+        "nonzero_samples": 22659,
+        "zero_pct": 0.0,
+        "available": true,
+        "first": 1007.6,
+        "min_nonzero": 1007.6,
+        "median_nonzero": 1590.8,
+        "max": 1659.2
+      },
+      "mil_distance_miles": {
+        "samples": 22659,
+        "nonzero_samples": 22659,
+        "zero_pct": 0.0,
+        "available": true,
+        "first": 128.002,
+        "min_nonzero": 128.002,
+        "median_nonzero": 173.984,
+        "max": 223.694
+      }
+    },
+    "route": {
+      "start": [
+        33.11662,
+        -95.63462
+      ],
+      "end": [
+        33.46404,
+        -94.20421
+      ]
+    }
   },
   {
     "file": "CSVLog_20261220_153123.csv",
-    "rows": 31865,
-    "duration_hrs": 1.8,
-    "max_speed": 83.3,
-    "avg_speed": 60.0,
-    "max_rpm": 3280,
-    "avg_rpm": 2515,
-    "max_coolant_F": 228.2,
-    "avg_coolant_F": 213.0,
-    "mil_miles_end": 329.9,
-    "fuel_start_%": 60.0,
-    "fuel_end_%": 23.9,
-    "max_catalyst_F": 1688.0,
-    "max_throttle_%": 55.3,
-    "o2_b1s1_mean": 0.521,
-    "o2_b1s2_mean": 0.642,
-    "o2_b2s1_mean": 0.559,
-    "o2_b2s2_mean": 0.647,
-    "start_lat": 33.465,
-    "start_lon": -94.1921,
-    "end_lat": 34.3503,
-    "end_lon": -92.8926
+    "start_time": "12/20/2026 03:31:23.2538 PM",
+    "samples": 31864,
+    "duration_minutes": 107.84,
+    "earliest_valid_sample": {
+      "rpm": 2858.0,
+      "speed_mph": 72.7,
+      "coolant_f": 213.8,
+      "oil_pressure_psi": null,
+      "oil_temp_f": null,
+      "module_voltage_v": 14.484,
+      "fuel_level_pct": 60.0,
+      "load_pct": 40.392,
+      "throttle_pct": 19.608,
+      "map_psi": 7.542,
+      "ambient_f": 68.0,
+      "intake_air_f": 95.0,
+      "catalyst_f": 1599.8,
+      "mil_distance_miles": 224.315
+    },
+    "first_60_seconds_median": {
+      "rpm": 2772.5,
+      "speed_mph": 70.836,
+      "coolant_f": 210.2,
+      "oil_pressure_psi": null,
+      "oil_temp_f": null,
+      "module_voltage_v": 14.484,
+      "fuel_level_pct": 60.0,
+      "load_pct": 55.686,
+      "throttle_pct": 22.745,
+      "map_psi": 10.733,
+      "ambient_f": 68.0,
+      "intake_air_f": 91.4,
+      "catalyst_f": 1527.8,
+      "mil_distance_miles": 224.936
+    },
+    "idle_median": {
+      "rpm": 657.0,
+      "speed_mph": 0.0,
+      "coolant_f": 217.4,
+      "oil_pressure_psi": null,
+      "oil_temp_f": null,
+      "module_voltage_v": 14.252,
+      "fuel_level_pct": 24.706,
+      "load_pct": 26.275,
+      "throttle_pct": 11.373,
+      "map_psi": 4.641,
+      "ambient_f": 66.2,
+      "intake_air_f": 109.4,
+      "catalyst_f": 1171.4,
+      "mil_distance_miles": 321.249
+    },
+    "idle_samples": 814,
+    "driving_median": {
+      "rpm": 3044.0,
+      "speed_mph": 77.671,
+      "coolant_f": 212.0,
+      "oil_pressure_psi": null,
+      "oil_temp_f": null,
+      "module_voltage_v": 14.468,
+      "fuel_level_pct": 42.745,
+      "load_pct": 68.235,
+      "throttle_pct": 26.275,
+      "map_psi": 11.603,
+      "ambient_f": 66.2,
+      "intake_air_f": 80.6,
+      "catalyst_f": 1587.2,
+      "mil_distance_miles": 275.889
+    },
+    "driving_samples": 24784,
+    "threshold_durations": {
+      "coolant_over_220_seconds": 521.5,
+      "coolant_at_or_over_225_seconds": 178.3,
+      "module_voltage_under_13_5_seconds": 0.0
+    },
+    "max_coolant_context": {
+      "coolant_f": 228.2,
+      "speed_mph": 5.0,
+      "rpm": 1044.0,
+      "elapsed_minutes": 88.7
+    },
+    "availability": {
+      "rpm": {
+        "samples": 31864,
+        "nonzero_samples": 31864,
+        "zero_pct": 0.0,
+        "available": true,
+        "first": 2858.0,
+        "min_nonzero": 433.0,
+        "median_nonzero": 2996.0,
+        "max": 3280.0
+      },
+      "speed_mph": {
+        "samples": 31864,
+        "nonzero_samples": 31172,
+        "zero_pct": 2.17,
+        "available": true,
+        "first": 72.7,
+        "min_nonzero": 1.243,
+        "median_nonzero": 76.429,
+        "max": 83.264
+      },
+      "coolant_f": {
+        "samples": 31864,
+        "nonzero_samples": 31864,
+        "zero_pct": 0.0,
+        "available": true,
+        "first": 213.8,
+        "min_nonzero": 204.8,
+        "median_nonzero": 212.0,
+        "max": 228.2
+      },
+      "oil_pressure_psi": {
+        "samples": 31864,
+        "nonzero_samples": 0,
+        "zero_pct": 100.0,
+        "available": false,
+        "first": null,
+        "min_nonzero": null,
+        "median_nonzero": null,
+        "max": 0.0
+      },
+      "oil_temp_f": {
+        "samples": 31864,
+        "nonzero_samples": 0,
+        "zero_pct": 100.0,
+        "available": false,
+        "first": null,
+        "min_nonzero": null,
+        "median_nonzero": null,
+        "max": 0.0
+      },
+      "module_voltage_v": {
+        "samples": 31864,
+        "nonzero_samples": 31864,
+        "zero_pct": 0.0,
+        "available": true,
+        "first": 14.484,
+        "min_nonzero": 13.526,
+        "median_nonzero": 14.437,
+        "max": 14.669
+      },
+      "fuel_level_pct": {
+        "samples": 31864,
+        "nonzero_samples": 31864,
+        "zero_pct": 0.0,
+        "available": true,
+        "first": 60.0,
+        "min_nonzero": 23.922,
+        "median_nonzero": 37.647,
+        "max": 60.0
+      },
+      "load_pct": {
+        "samples": 31864,
+        "nonzero_samples": 31864,
+        "zero_pct": 0.0,
+        "available": true,
+        "first": 40.392,
+        "min_nonzero": 7.451,
+        "median_nonzero": 63.922,
+        "max": 100.0
+      },
+      "throttle_pct": {
+        "samples": 31864,
+        "nonzero_samples": 31864,
+        "zero_pct": 0.0,
+        "available": true,
+        "first": 19.608,
+        "min_nonzero": 10.588,
+        "median_nonzero": 24.706,
+        "max": 55.294
+      },
+      "map_psi": {
+        "samples": 31864,
+        "nonzero_samples": 31864,
+        "zero_pct": 0.0,
+        "available": true,
+        "first": 7.542,
+        "min_nonzero": 2.176,
+        "median_nonzero": 11.168,
+        "max": 14.214
+      },
+      "ambient_f": {
+        "samples": 31864,
+        "nonzero_samples": 31863,
+        "zero_pct": 0.0,
+        "available": true,
+        "first": 68.0,
+        "min_nonzero": 59.0,
+        "median_nonzero": 66.2,
+        "max": 77.0
+      },
+      "intake_air_f": {
+        "samples": 31864,
+        "nonzero_samples": 31864,
+        "zero_pct": 0.0,
+        "available": true,
+        "first": 95.0,
+        "min_nonzero": 73.4,
+        "median_nonzero": 80.6,
+        "max": 156.2
+      },
+      "catalyst_f": {
+        "samples": 31864,
+        "nonzero_samples": 31864,
+        "zero_pct": 0.0,
+        "available": true,
+        "first": 1599.8,
+        "min_nonzero": 870.8,
+        "median_nonzero": 1571.0,
+        "max": 1688.0
+      },
+      "mil_distance_miles": {
+        "samples": 31864,
+        "nonzero_samples": 31864,
+        "zero_pct": 0.0,
+        "available": true,
+        "first": 224.315,
+        "min_nonzero": 224.315,
+        "median_nonzero": 289.559,
+        "max": 329.948
+      }
+    },
+    "route": {
+      "start": [
+        33.46499,
+        -94.1921
+      ],
+      "end": [
+        34.35027,
+        -92.89256
+      ]
+    }
   },
   {
     "file": "CSVLog_20261220_174535.csv",
-    "rows": 3489,
-    "duration_hrs": 0.24,
-    "max_speed": 86.4,
-    "avg_speed": 62.8,
-    "max_rpm": 3415,
-    "avg_rpm": 2525,
-    "max_coolant_F": 215.6,
-    "avg_coolant_F": 211.9,
-    "mil_miles_end": 359.2,
-    "fuel_start_%": 17.6,
-    "fuel_end_%": 11.8,
-    "max_catalyst_F": 1679.0,
-    "max_throttle_%": 76.9,
-    "o2_b1s1_mean": 0.528,
-    "o2_b1s2_mean": 0.639,
-    "o2_b2s1_mean": 0.539,
-    "o2_b2s2_mean": 0.647,
-    "start_lat": 34.4823,
-    "start_lon": -92.7247,
-    "end_lat": 34.6083,
-    "end_lon": -92.5337
+    "start_time": "12/20/2026 05:45:35.8738 PM",
+    "samples": 3488,
+    "duration_minutes": 14.51,
+    "earliest_valid_sample": {
+      "rpm": 3050.0,
+      "speed_mph": 77.671,
+      "coolant_f": 213.8,
+      "oil_pressure_psi": null,
+      "oil_temp_f": null,
+      "module_voltage_v": 14.453,
+      "fuel_level_pct": 17.647,
+      "load_pct": 38.039,
+      "throttle_pct": 19.608,
+      "map_psi": 7.252,
+      "ambient_f": 57.2,
+      "intake_air_f": 73.4,
+      "catalyst_f": 1644.8,
+      "mil_distance_miles": 343.618
+    },
+    "first_60_seconds_median": {
+      "rpm": 3045.0,
+      "speed_mph": 77.671,
+      "coolant_f": 212.0,
+      "oil_pressure_psi": null,
+      "oil_temp_f": null,
+      "module_voltage_v": 14.453,
+      "fuel_level_pct": 17.647,
+      "load_pct": 65.882,
+      "throttle_pct": 25.49,
+      "map_psi": 11.168,
+      "ambient_f": 59.0,
+      "intake_air_f": 73.4,
+      "catalyst_f": 1590.8,
+      "mil_distance_miles": 344.24
+    },
+    "idle_median": {
+      "rpm": 653.0,
+      "speed_mph": 0.0,
+      "coolant_f": 212.0,
+      "oil_pressure_psi": null,
+      "oil_temp_f": null,
+      "module_voltage_v": 14.252,
+      "fuel_level_pct": 12.941,
+      "load_pct": 26.275,
+      "throttle_pct": 10.98,
+      "map_psi": 4.641,
+      "ambient_f": 60.8,
+      "intake_air_f": 93.2,
+      "catalyst_f": 1252.4,
+      "mil_distance_miles": 358.531
+    },
+    "idle_samples": 253,
+    "driving_median": {
+      "rpm": 2985.0,
+      "speed_mph": 75.807,
+      "coolant_f": 212.0,
+      "oil_pressure_psi": null,
+      "oil_temp_f": null,
+      "module_voltage_v": 14.468,
+      "fuel_level_pct": 15.686,
+      "load_pct": 61.961,
+      "throttle_pct": 24.706,
+      "map_psi": 11.023,
+      "ambient_f": 59.0,
+      "intake_air_f": 73.4,
+      "catalyst_f": 1572.8,
+      "mil_distance_miles": 351.696
+    },
+    "driving_samples": 2966,
+    "threshold_durations": {
+      "coolant_over_220_seconds": 0.0,
+      "coolant_at_or_over_225_seconds": 0.0,
+      "module_voltage_under_13_5_seconds": 0.0
+    },
+    "max_coolant_context": {
+      "coolant_f": 215.6,
+      "speed_mph": 20.5,
+      "rpm": 939.0,
+      "elapsed_minutes": 14.1
+    },
+    "availability": {
+      "rpm": {
+        "samples": 3488,
+        "nonzero_samples": 3488,
+        "zero_pct": 0.0,
+        "available": true,
+        "first": 3050.0,
+        "min_nonzero": 576.0,
+        "median_nonzero": 2963.0,
+        "max": 3415.0
+      },
+      "speed_mph": {
+        "samples": 3488,
+        "nonzero_samples": 3237,
+        "zero_pct": 7.2,
+        "available": true,
+        "first": 77.671,
+        "min_nonzero": 1.243,
+        "median_nonzero": 75.807,
+        "max": 86.371
+      },
+      "coolant_f": {
+        "samples": 3488,
+        "nonzero_samples": 3488,
+        "zero_pct": 0.0,
+        "available": true,
+        "first": 213.8,
+        "min_nonzero": 208.4,
+        "median_nonzero": 212.0,
+        "max": 215.6
+      },
+      "oil_pressure_psi": {
+        "samples": 3488,
+        "nonzero_samples": 0,
+        "zero_pct": 100.0,
+        "available": false,
+        "first": null,
+        "min_nonzero": null,
+        "median_nonzero": null,
+        "max": 0.0
+      },
+      "oil_temp_f": {
+        "samples": 3488,
+        "nonzero_samples": 0,
+        "zero_pct": 100.0,
+        "available": false,
+        "first": null,
+        "min_nonzero": null,
+        "median_nonzero": null,
+        "max": 0.0
+      },
+      "module_voltage_v": {
+        "samples": 3488,
+        "nonzero_samples": 3487,
+        "zero_pct": 0.03,
+        "available": true,
+        "first": 14.453,
+        "min_nonzero": 14.144,
+        "median_nonzero": 14.453,
+        "max": 14.669
+      },
+      "fuel_level_pct": {
+        "samples": 3488,
+        "nonzero_samples": 3488,
+        "zero_pct": 0.0,
+        "available": true,
+        "first": 17.647,
+        "min_nonzero": 11.765,
+        "median_nonzero": 14.902,
+        "max": 17.647
+      },
+      "load_pct": {
+        "samples": 3488,
+        "nonzero_samples": 3488,
+        "zero_pct": 0.0,
+        "available": true,
+        "first": 38.039,
+        "min_nonzero": 7.451,
+        "median_nonzero": 58.824,
+        "max": 100.0
+      },
+      "throttle_pct": {
+        "samples": 3488,
+        "nonzero_samples": 3488,
+        "zero_pct": 0.0,
+        "available": true,
+        "first": 19.608,
+        "min_nonzero": 10.588,
+        "median_nonzero": 23.922,
+        "max": 76.863
+      },
+      "map_psi": {
+        "samples": 3488,
+        "nonzero_samples": 3488,
+        "zero_pct": 0.0,
+        "available": true,
+        "first": 7.252,
+        "min_nonzero": 2.321,
+        "median_nonzero": 10.588,
+        "max": 14.214
+      },
+      "ambient_f": {
+        "samples": 3488,
+        "nonzero_samples": 3487,
+        "zero_pct": 0.03,
+        "available": true,
+        "first": 57.2,
+        "min_nonzero": 57.2,
+        "median_nonzero": 59.0,
+        "max": 62.6
+      },
+      "intake_air_f": {
+        "samples": 3488,
+        "nonzero_samples": 3488,
+        "zero_pct": 0.0,
+        "available": true,
+        "first": 73.4,
+        "min_nonzero": 71.6,
+        "median_nonzero": 75.2,
+        "max": 98.6
+      },
+      "catalyst_f": {
+        "samples": 3488,
+        "nonzero_samples": 3487,
+        "zero_pct": 0.03,
+        "available": true,
+        "first": 1644.8,
+        "min_nonzero": 1158.8,
+        "median_nonzero": 1560.2,
+        "max": 1679.0
+      },
+      "mil_distance_miles": {
+        "samples": 3488,
+        "nonzero_samples": 3488,
+        "zero_pct": 0.0,
+        "available": true,
+        "first": 343.618,
+        "min_nonzero": 343.618,
+        "median_nonzero": 353.56,
+        "max": 359.153
+      }
+    },
+    "route": {
+      "start": [
+        34.48229,
+        -92.72472
+      ],
+      "end": [
+        34.6083,
+        -92.53371
+      ]
+    }
   }
 ]
