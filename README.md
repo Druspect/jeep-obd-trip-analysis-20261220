@@ -1,78 +1,91 @@
-# Jeep OBD-II Trip Analysis — December 20, 2026
+# 2015 Jeep Wrangler — OBD diagnosis and December 20, 2026 trip logs
 
-Road trip logs with active MIL (Malfunction Indicator Lamp). Data from five sequential OBD-II CSV sessions covering ~8.3 hours and ~360 miles with the check engine light on.
+This repository preserves the evidence for the Jeep's active check-engine-light investigation, with special attention to **P06DE — Engine Oil Pressure Control Circuit Stuck On**. It separates valid enhanced-PID readings from unsupported values in the exported CSV logs.
 
-## Trip Overview
+## Current findings
 
-| File | Duration | Max Speed | Avg Speed | Max Coolant | MIL Miles | Fuel Start→End | Route (approx) |
-|------|----------|-----------|-----------|-------------|-----------|------------------|----------------|
-| 063829 | 3.16 hrs | 83.9 mph | 67.6 mph | 226.4°F | 0.0 | 93% → 16% | 31.46N 100.45W → 32.74N 97.80W |
-| 104355 | 1.82 hrs | 84.5 mph | 70.5 mph | 215.6°F | 128.0 | 93% → 47% | 32.72N 97.58W → 33.12N 95.63W |
-| 140647 | 1.34 hrs | 80.8 mph | 71.7 mph | 217.4°F | 223.7 | 94% → 61% | 33.12N 95.63W → 33.46N 94.20W |
-| 153123 | 1.80 hrs | 83.3 mph | 60.0 mph | 228.2°F | 329.9 | 60% → 24% | 33.47N 94.19W → 34.35N 92.89W |
-| 174535 | 0.24 hrs | 86.4 mph | 62.8 mph | 215.6°F | 359.2 | 18% → 12% | 34.48N 92.72W → 34.61N 92.53W |
+- **P06DE** was shown as **confirmed, pending, and permanent**.
+- **B210A — System Voltage Low** was shown as confirmed in the Wireless Control Module.
+- Before CSV recording began, OBDLink displayed plausible enhanced-PID oil readings: **23.8–63.8 psi** and **201.2–217.4°F**.
+- All five later CSV exports show exactly `0` for both `Engine Oil Pressure` and `Engine Oil Temperature` in every sample. Those columns were not populated by that logging profile and **must not be interpreted as zero physical oil pressure**.
+- During 8.3 hours of CSV logging, control-module voltage was **13.526–14.901 V** when populated. The logs did not reproduce an active low-charging-voltage condition.
+- Coolant was usually near **212–214°F**. The maximum was **228.2°F**, occurring at about **5 mph / 1,044 RPM**. One session accumulated about **8.7 minutes above 220°F**, including **3.0 minutes at or above 225°F**.
 
-**Total approximate distance with MIL on: ~360 miles.**
+## Valid oil readings captured before the CSV sessions
 
-## Key Observations from Live Data
+The screenshot order and values are preserved in [`docs/BASELINE_VALUES.md`](docs/BASELINE_VALUES.md).
 
-- **Coolant temperature**: Peaked at 228.2°F. Typical operating range for most Jeeps is 195–220°F depending on thermostat rating. Sustained or frequent peaks near 228°F warrant checking thermostat, cooling system, and radiator flow.
-- **Catalyst temperatures**: 1600–1690°F range on highway — normal for loaded operation.
-- **O2 sensors (mean voltages)**:
-  - Upstream (B1S1 / B2S1): ~0.50–0.58 V — switching behavior present.
-  - Downstream (B1S2 / B2S2): ~0.62–0.65 V — relatively elevated and stable. Downstream sensors should sit lower/more stable if cats are efficient; elevated readings can indicate catalyst inefficiency or rich condition.
-- **Load / throttle / RPM**: Consistent highway cruise. No obvious misfire signatures in the sampled data (RPM relatively steady at speed).
-- **Fuel level**: Multiple fill-ups implied across segments. No continuous fuel pressure data in these PIDs.
-- **EVAP purge**: Active in several logs (commanded values often 50–66%).
-- **No freeze-frame or DTC codes** in these logs — only live PIDs. Actual trouble codes are required for precise diagnosis.
+| Evidence | Oil pressure | Oil temperature | Coolant | Fuel |
+|---|---:|---:|---:|---:|
+| `40322.jpg` | 34.8 psi | 201.2°F | 203°F | 85.9% |
+| `40323.jpg` | 63.8 psi | 203.0°F | 203°F | 85.9% |
+| `40325.jpg` | 30.7 psi | 204.8°F | 203°F | 84.7% |
+| `40326.jpg` | 23.8 psi | 217.4°F | 212°F | 82.7% |
 
-## Common Jeep Check Engine Light Causes (Relevant to This Data)
+The user identified the roughly **63.8 psi** reading as driving pressure and the roughly **30 psi** readings as idle pressure. The screenshots themselves do not display RPM or vehicle speed, so that operating context is recorded as user-supplied context rather than inferred sensor data.
 
-Based on typical Jeep (Wrangler, Grand Cherokee, Cherokee, etc.) issues that match the observed parameters:
+## CSV trip overview
 
-1. **Catalytic Converter Efficiency (P0420 / P0430)**  
-   Most frequent serious cause once O2 sensors are ruled out. Downstream O2 voltages that stay high can support this. Replacement is expensive; verify sensors and exhaust leaks first.
+| Log start | Duration | First valid speed / RPM | First 60-sec coolant | Coolant max | Voltage range | MIL-distance end |
+|---|---:|---:|---:|---:|---:|---:|
+| 06:38:29 | 189.4 min | 67.7 mph / 2,670 | 212.0°F | 226.4°F | 14.391–14.901 V | 0.0 mi* |
+| 10:43:55 | 108.9 min | 74.6 mph / 2,929 | 212.0°F | 215.6°F | 14.206–14.746 V | 128.0 mi |
+| 14:06:47 | 80.2 min | 2.5 mph / 970 | 192.2°F | 217.4°F | 13.974–14.638 V | 223.7 mi |
+| 15:31:23 | 107.8 min | 72.7 mph / 2,858 | 210.2°F | 228.2°F | 13.526–14.669 V | 329.9 mi |
+| 17:45:35 | 14.5 min | 77.7 mph / 3,050 | 212.0°F | 215.6°F | 14.144–14.669 V | 359.2 mi |
 
-2. **Oxygen Sensor Failure (upstream or downstream)**  
-   Aging sensors, contamination, or heater circuit issues. Upstream sensors fail more often on high-mileage vehicles. Common codes: P0130–P0167 family.
+\*The MIL-distance PID remained at zero during the first session and began accumulating in the next session. That does not mean the MIL was off throughout the first log.
 
-3. **EVAP System (P0440, P0455, P0456, etc.)**  
-   Loose/faulty gas cap is the cheapest and most common fix. Also purge valve, ESIM, canister, or hoses. Purge activity was visible in the logs.
+Detailed, reproducible statistics are in [`summary.json`](summary.json). The parser is in [`scripts/analyze_jeep_logs.py`](scripts/analyze_jeep_logs.py).
 
-4. **Coolant Thermostat (P0128 or related)**  
-   Stuck-open or slow-to-close thermostat. Elevated or inconsistent coolant temps can trigger this. Check if the engine reaches proper temp quickly and holds it.
+## What the evidence means
 
-5. **Ignition / Misfire (P0300 series)**  
-   Less obvious in these highway logs, but worth checking plugs/coils if codes point that way. Can destroy cats if ignored.
+### P06DE
 
-6. **Other**: MAP/MAF, fuel trims (not fully visible here), oil pressure sensor (Pentastar common), wiring/connectors.
+P06DE is a control-circuit/performance fault, not proof that oil pressure was literally zero. An FCA technical tip for P06DD/P06DE says the most likely cause is the oil-pump solenoid, which is part of the oil-pump assembly. It says to replace the oil-pressure switch before the pump only when an oil-pressure-sensor-related code such as P0520, P0521, P0522, P0523, or P1524 is also present. Applicability and the current OEM diagnostic procedure still need to be confirmed for this VIN.
 
-## Recommended Next Steps for Repair
+This evidence supports checking the actual code set, wiring/connector, commanded oil-pressure mode, and mechanical pressure before authorizing parts. It does not support replacing the pressure sensor solely because P06DE is present.
 
-1. **Pull the actual DTCs** with a proper scan tool (not just live data). Note pending vs confirmed, and freeze frame.
-2. Check gas cap seal and tighten; clear codes and retest if EVAP is suspected.
-3. Graph O2 sensor response under load and at idle. Upstream should switch rapidly; downstream should be flatter and lower if cats are good.
-4. Inspect cooling system: thermostat, radiator, fans, coolant level/condition. Address the 228°F peaks.
-5. Smoke test EVAP if codes point there.
-6. Check for exhaust leaks upstream of the cats (can skew O2 readings).
-7. Fuel trims (short/long term) if available on a better scanner — rich or lean bias is diagnostic.
+### B210A
 
-## Data Files
+The live trip logs show normal charging voltage once the engine was running. B210A may therefore represent a brief earlier voltage drop, a weak battery/connection during starting, or a module-specific power-feed issue that was not active during these logs. Battery load testing, terminal/ground inspection, and cranking-voltage capture remain appropriate.
 
-Raw CSVs are large. Summary statistics are in `summary.json`. Original logs contain columns including:
+### Coolant
 
-- Calculated load, absolute load
-- Coolant temp, oil temp, catalyst temp
-- MAP, RPM, vehicle speed, throttle position
-- Four O2 sensor voltages
-- EVAP purge command, fuel level, baro
-- Control module voltage
-- GPS latitude/longitude
+The 228.2°F peak occurred during low-speed operation, which can be consistent with traffic or heat soak. Because the elevation persisted for several minutes in one session, coolant level/condition, fan operation, radiator airflow, and thermostat behavior deserve inspection. The CSV evidence alone does not establish overheating or a failed thermostat.
 
-## Disclaimer
+## Safety stop conditions
 
-This is observational analysis of live data only. It is **not** a diagnosis. Actual repair requires the specific trouble codes, vehicle year/model/engine, and proper testing. Always verify with a qualified technician.
+The 2015 Wrangler owner's manual says that if the **oil-pressure warning light** illuminates while driving, stop and shut the engine off as soon as possible and do not operate it until the cause is corrected. The manual separately notes that this warning does not indicate the oil level; oil level must be checked at the dipstick.
 
----
+Also stop for new knocking/ticking that worsens, a valid oil-pressure reading collapsing toward zero, a temperature warning/gauge at the hot limit, steam or coolant loss, or a flashing MIL with severe misfire.
 
-Generated from OBD-II logs dated 2026-12-20.
+## Recommended shop handoff
+
+1. Confirm oil level on level ground using the owner's-manual procedure; record quantity added, if any.
+2. Scan every module and save active, pending, stored, and permanent codes plus freeze-frame data.
+3. Specifically note whether P0520/P0521/P0522/P0523/P1524 accompanies P06DE.
+4. Follow the OEM P06DE diagnostic tree: inspect wiring/connectors, verify commanded pressure mode and sensor plausibility, and mechanically verify pressure when required.
+5. Load-test the battery and record resting, cranking, and running voltage; inspect battery terminals and primary grounds for B210A.
+6. Check cooling-system level/condition and verify fan and thermostat behavior because of the low-speed 228.2°F peak.
+7. Clear codes only after recording them and completing the repair; then confirm whether pending/confirmed P06DE returns under comparable conditions.
+
+## Data and privacy
+
+The raw CSV files contain exact GPS coordinates and are therefore not committed to this **public** repository. Their names, row counts, derived values, and reproducible analysis are preserved here. A sanitized raw-data upload can be added after exact location columns are removed, or the repository can be made private before uploading originals.
+
+## Primary references
+
+- [FCA GPOP technical tip for P06DD/P06DE (NHTSA copy)](https://static.nhtsa.gov/odi/tsbs/2016/MC-10066164-0335.pdf)
+- [2015 Jeep Wrangler Owner's Manual (Mopar)](https://vehicleinfo.mopar.com/assets/publications/en-us/Jeep/2015/Wrangler/255.pdf)
+
+## Repository files
+
+- `README.md` — current evidence-backed overview and shop handoff
+- `docs/BASELINE_VALUES.md` — pre-CSV screenshot transcription and interpretation limits
+- `docs/DIAGNOSTIC_TIMELINE.md` — event and evidence timeline
+- `docs/DTC_NOTES.md` — code status and evidence-based diagnostic notes
+- `summary.json` — detailed per-session metrics and PID availability
+- `scripts/analyze_jeep_logs.py` — reproducible CSV parser
+
+This repository documents observations and does not replace the OEM service procedure or hands-on diagnosis.
